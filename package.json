@@ -1,0 +1,82 @@
+{
+  "name": "arylic-audio-controller",
+  "version": "1.0.0",
+  "description": "Arylic 2.1 Amp Desktop Controller",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev:frontend": "cd frontend && npm run dev",
+    "dev": "concurrently \"npm run dev:frontend\" \"wait-on http://localhost:5173 && electron .\"",
+    "build:frontend": "cd frontend && npm run build",
+    "build:win": "npm run build:frontend && npx electron-builder --win --x64",
+    "build:mac": "npm run build:frontend && npx electron-builder --mac",
+    "build:all": "npm run build:frontend && npx electron-builder --win --x64"
+  },
+  "keywords": [],
+  "author": "Vibe Coding",
+  "license": "ISC",
+  "type": "commonjs",
+  "build": {
+    "appId": "com.vibecoding.aryliccontroller",
+    "productName": "Arylic Audio Controller",
+    "copyright": "Copyright © 2026 Vibe Coding",
+    "directories": {
+      "output": "dist-app"
+    },
+    "files": [
+      "main.js",
+      "backend/**/*",
+      "frontend/dist/**/*",
+      "node_modules/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "assets/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Arylic Audio Controller"
+    },
+    "mac": {
+      "target": "dmg",
+      "icon": "assets/icon.png"
+    },
+    "dmg": {
+      "title": "Arylic Audio Controller"
+    }
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.2.0",
+    "axios": "^1.13.5",
+    "concurrently": "^9.2.1",
+    "cors": "^2.8.6",
+    "electron": "^40.6.0",
+    "electron-builder": "^26.0.12",
+    "eslint": "^10.0.1",
+    "express": "^5.2.1",
+    "jimp": "^1.6.0",
+    "multicast-dns": "^7.2.5",
+    "node-fetch": "^3.3.2",
+    "png2icons": "^2.0.1",
+    "prettier": "^3.8.1",
+    "tailwindcss": "^4.2.0",
+    "wait-on": "^9.0.4",
+    "ws": "^8.19.0"
+  },
+  "dependencies": {
+    "clsx": "^2.1.1",
+    "lucide-react": "^0.575.0",
+    "tailwind-merge": "^3.5.0"
+  }
+}
