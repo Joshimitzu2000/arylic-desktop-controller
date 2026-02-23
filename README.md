@@ -203,7 +203,7 @@ Go to the [**Releases**](../../releases) page and download:
 ### Clone & Install
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/arylic-desktop-controller.git
+git clone https://github.com/Joshimitzu2000/arylic-desktop-controller.git
 cd arylic-desktop-controller
 
 # Install backend dependencies
